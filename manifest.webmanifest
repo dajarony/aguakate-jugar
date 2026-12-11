@@ -1,0 +1,20 @@
+{
+  "name": "Aguakate — El Bosque del Eco",
+  "short_name": "Aguakate",
+  "description": "Pequeña aventura isométrica de combate, exploración y puzles.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#183827",
+  "background_color": "#10271c",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
