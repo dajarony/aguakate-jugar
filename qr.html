@@ -32,13 +32,13 @@
   <div id="qr"></div>
   <p class="enlace" id="enlace"></p>
   <div class="modos">
-    <button id="normal" aria-pressed="true">Partida normal</button>
-    <button id="mago" aria-pressed="false">De mago con todas las magias</button>
+    <button id="mago" aria-pressed="true">De mago con todas las magias</button>
+    <button id="normal" aria-pressed="false">Partida normal</button>
   </div>
 </main>
 <script>
   const BASE = new URL('./', location.href).href;
-  const MODOS = { normal: BASE, mago: BASE + '?magias=todas' };
+  const MODOS = { mago: BASE, normal: BASE + '?normal' };
   function pintar(modo) {
     const texto = MODOS[modo];
     const qr = qrcode(0, 'M');
@@ -50,7 +50,7 @@
   }
   document.getElementById('normal').onclick = () => pintar('normal');
   document.getElementById('mago').onclick = () => pintar('mago');
-  pintar(new URLSearchParams(location.search).get('modo') === 'mago' ? 'mago' : 'normal');
+  pintar(new URLSearchParams(location.search).get('modo') === 'normal' ? 'normal' : 'mago');
 </script>
 </body>
 </html>
