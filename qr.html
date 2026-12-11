@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juega a Aguakate</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  :root { --fondo:#f4f9ec; --tinta:#1f3d1a; --verde:#3f8a2e; --suave:#5a6b55; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--fondo); color:var(--tinta); font-family:system-ui, sans-serif; padding:16px; }
+  main { text-align:center; max-width:520px; width:100%; }
+  h1 { font-size:clamp(2rem, 8vw, 3.2rem); margin:0 0 4px; color:var(--verde); }
+  p { margin:6px 0; font-size:1.15rem; }
+  #qr { background:#fff; border-radius:20px; padding:18px; margin:18px auto; width:min(100%, 420px);
+        box-shadow:0 6px 24px rgba(31,61,26,.15); }
+  #qr svg { width:100%; height:auto; display:block; }
+  .enlace { font-size:.95rem; color:var(--suave); word-break:break-all; }
+  .modos { display:flex; gap:8px; justify-content:center; margin-top:14px; flex-wrap:wrap; }
+  button { font:inherit; font-size:1rem; padding:10px 16px; border-radius:999px; border:2px solid var(--verde);
+           background:#fff; color:var(--verde); cursor:pointer; }
+  button[aria-pressed="true"] { background:var(--verde); color:#fff; }
+  @media print { .modos { display:none; } #qr { box-shadow:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>🥑 Aguakate</h1>
+  <p><strong>Escanea con la cámara del móvil y juega</strong></p>
+  <p>Sin instalar nada, en el navegador.</p>
+  <div id="qr"></div>
+  <p class="enlace" id="enlace"></p>
+  <div class="modos">
+    <button id="normal" aria-pressed="true">Partida normal</button>
+    <button id="mago" aria-pressed="false">De mago con todas las magias</button>
+  </div>
+</main>
+<script>
+  const BASE = new URL('./', location.href).href;
+  const MODOS = { normal: BASE, mago: BASE + '?magias=todas' };
+  function pintar(modo) {
+    const texto = MODOS[modo];
+    const qr = qrcode(0, 'M');
+    qr.addData(texto);
+    qr.make();
+    document.getElementById('qr').innerHTML = qr.createSvgTag({ cellSize: 8, margin: 4, scalable: true });
+    document.getElementById('enlace').textContent = texto;
+    for (const id of Object.keys(MODOS)) document.getElementById(id).setAttribute('aria-pressed', String(id === modo));
+  }
+  document.getElementById('normal').onclick = () => pintar('normal');
+  document.getElementById('mago').onclick = () => pintar('mago');
+  pintar(new URLSearchParams(location.search).get('modo') === 'mago' ? 'mago' : 'normal');
+</script>
+</body>
+</html>
