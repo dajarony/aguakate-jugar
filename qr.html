@@ -38,7 +38,8 @@
 </main>
 <script>
   const BASE = new URL('./', location.href).href;
-  const MODOS = { mago: BASE, normal: BASE + '?normal' };
+  // El modo mago lleva ?magias=todas en el propio enlace: así no depende de la copia que guarde el móvil.
+  const MODOS = { mago: BASE + '?magias=todas', normal: BASE + '?normal' };
   function pintar(modo) {
     const texto = MODOS[modo];
     const qr = qrcode(0, 'M');
